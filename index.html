@@ -40,6 +40,7 @@ img{max-width:100%;display:block}
 @keyframes slide{to{transform:translateX(-50%)}}
 @media (max-width:640px){header nav a:not(:last-child){display:none}.stack .badge{right:8px}}
 </style>
+<script>document.documentElement.className+=' js';</script>
 </head>
 <body>
 <header>
@@ -84,9 +85,9 @@ img{max-width:100%;display:block}
 .ticker{background:#D4190E;color:#fff;overflow:hidden;white-space:nowrap;font-family:Sora,Arial;font-weight:600;font-size:15px}
 .ticker div{display:inline-flex;gap:38px;padding:14px 0;animation:slide 34s linear infinite;width:max-content}
 .ticker span::after{content:"\2022";margin-left:38px;opacity:.6}
-.rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--red);font-weight:600;font-size:14px;margin:0 0 14px}
 .eyebrow::before{content:"";width:22px;height:2px;background:var(--red)}
 .h2{font-size:clamp(32px,4.6vw,56px);font-weight:700;letter-spacing:-.03em;max-width:780px}
@@ -382,13 +383,18 @@ footer{background:#021622;color:rgba(255,255,255,.7);font-size:14px}
   </div>
 </footer>
 <script>
-{
-  const els=document.querySelectorAll('.rv');
-  if('IntersectionObserver' in window){
-    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-    els.forEach(el=>io.observe(el));
-  }else{els.forEach(el=>el.classList.add('in'))}
-}
+(function(){
+  var els=document.querySelectorAll('.rv'),i;
+  function showAll(){for(i=0;i<els.length;i++){els[i].className+=' in';}}
+  try{
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){
+        for(var j=0;j<es.length;j++){if(es[j].isIntersecting){es[j].target.className+=' in';io.unobserve(es[j].target);}}
+      },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+      for(i=0;i<els.length;i++){io.observe(els[i]);}
+    }else{showAll();}
+  }catch(e){showAll();}
+})();
 </script>
 <script src="/chat-widget.js" defer></script>
 </body>
