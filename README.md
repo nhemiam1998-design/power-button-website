@@ -20,3 +20,19 @@ The site is hosted on Netlify (project `powerbuttonzw`). When this repository is
 ## Photo credits
 
 `img/s-tower.jpg`, `img/s-fibre.jpg`, `img/s-riggers.jpg`, `img/s-datacentre.jpg` and `img/s-dishes.jpg` are free stock photos from Pexels (Pexels licence: free for commercial use, no attribution required; photo IDs 31046971, 4486718, 19728112, 325229 and 18875847). All other photos are Power Button's own.
+
+## Website chat assistant
+
+- `chat-widget.js`: the chat bubble and window on the page.
+- `netlify/functions/chat.mjs`: answers questions at `/api/chat` using Google Gemini, from the facts in `netlify/knowledge.mjs` only. If the AI isn't set up or is busy, it answers from the ready-made questions in the same file.
+- `netlify/functions/notify.mjs`: sends you a WhatsApp alert at `/api/notify` when a client asks for a call back (optional).
+- `netlify/knowledge.mjs`: everything the bot may say. Edit FACTS and FAQ to add details; move items out of UNKNOWN once you have the answer.
+
+Environment variables (Netlify > Project configuration > Environment variables, never in this repository):
+
+| Name | Needed | What it is |
+|---|---|---|
+| `GEMINI_API_KEY` | For AI answers | Key from Google AI Studio (aistudio.google.com, Get API key) |
+| `GEMINI_MODEL` | No | Defaults to `gemini-2.5-flash-lite` |
+| `CALLMEBOT_APIKEY` | For call-back alerts | Key CallMeBot sends you on WhatsApp |
+| `NOTIFY_PHONE` | For call-back alerts | Your WhatsApp number, e.g. `263784202778` |
