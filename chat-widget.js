@@ -88,7 +88,8 @@
     log.appendChild(c); scroll();
   }
   function handoffCard() {
-    var c = document.createElement("div"); c.className = "pbc-card";
+    Array.prototype.forEach.call(log.querySelectorAll(".pbc-card.pbc-ho"), function (old) { if (!old.querySelector("form")) old.remove(); });
+    var c = document.createElement("div"); c.className = "pbc-card pbc-ho";
     c.innerHTML = '<p>Want a person to take it from here?</p>';
     var a = document.createElement("a"); a.className = "pbc-btn pbc-wa"; a.target = "_blank"; a.rel = "noopener";
     a.innerHTML = waIcon + "<span>Message the team on WhatsApp</span>"; a.href = waLink();
