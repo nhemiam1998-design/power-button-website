@@ -5,7 +5,7 @@
   var CHIPS = ["What services do you offer?", "Home internet with KANDYconnect", "Do you install CCTV?", "How do I get a quote?"];
 
   var css = `
-#pbc-launch{position:fixed;right:18px;bottom:18px;z-index:9998;display:flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;border:0;border-radius:999px;background:#00628F;color:#fff;font:600 15px/1 Inter,system-ui,sans-serif;box-shadow:0 14px 34px -10px rgba(0,40,70,.6);cursor:pointer;transition:transform .2s}
+#pbc-launch{position:fixed;right:18px;bottom:78px;z-index:9998;display:flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;border:0;border-radius:999px;background:#00628F;color:#fff;font:600 15px/1 Inter,system-ui,sans-serif;box-shadow:0 14px 34px -10px rgba(0,40,70,.6);cursor:pointer;transition:transform .2s}
 #pbc-launch:hover{transform:translateY(-2px)}
 #pbc-launch .dot{width:9px;height:9px;border-radius:50%;background:#2BE07A;box-shadow:0 0 0 3px rgba(43,224,122,.25)}
 #pbc-launch svg{width:22px;height:22px}
@@ -40,7 +40,7 @@
 #pbc form.pbc-in button:disabled{opacity:.5}
 #pbc .pbc-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 12px 10px;background:var(--pbc-bg);font-size:11.5px;color:var(--pbc-muted)}
 #pbc .pbc-foot a{color:#1A9E4B;font-weight:600;text-decoration:none;white-space:nowrap;flex-shrink:0}
-@media (max-width:520px){#pbc{right:0;bottom:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}#pbc-launch{right:12px;bottom:12px}}
+@media (max-width:520px){#pbc{right:0;bottom:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}#pbc-launch{right:12px;bottom:70px}}
 `;
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
