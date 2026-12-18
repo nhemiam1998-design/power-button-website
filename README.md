@@ -36,3 +36,5 @@ Environment variables (Netlify > Project configuration > Environment variables, 
 | `GEMINI_MODEL` | No | Defaults to `gemini-2.5-flash-lite` |
 | `CALLMEBOT_APIKEY` | For call-back alerts | Key CallMeBot sends you on WhatsApp |
 | `NOTIFY_PHONE` | For call-back alerts | Your WhatsApp number, e.g. `263784202778` |
+
+After adding or changing an environment variable, the site has to be deployed again before the chat function sees it (push a commit, or redeploy in Netlify).
