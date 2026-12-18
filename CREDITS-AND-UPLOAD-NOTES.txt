@@ -1,0 +1,14 @@
+Power Button website - ready to upload
+=====================================
+Upload everything in this folder (index.html, img/, the icon files and og-image.jpg)
+to the public web folder of any static host (public_html on cPanel hosting,
+Netlify, GitHub Pages, Cloudflare Pages). No database or server code needed.
+
+After it goes live:
+- Link previews already point to https://powerbuttonzw.netlify.app. If you move to your own domain, change og:url, og:image and canonical in index.html.
+- Fonts load from Google Fonts; the rest of the site is self-contained.
+
+Photo credits: img/s-tower.jpg, s-fibre.jpg, s-riggers.jpg, s-datacentre.jpg and
+s-dishes.jpg are free stock photos from Pexels (Pexels licence: free for commercial
+use, no attribution required; IDs 31046971, 4486718, 19728112, 325229, 18875847).
+All other photos are Power Button's own.
