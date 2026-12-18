@@ -39,7 +39,7 @@
 #pbc form.pbc-in button{width:46px;border:0;border-radius:12px;background:#D4190E;color:#fff;cursor:pointer}
 #pbc form.pbc-in button:disabled{opacity:.5}
 #pbc .pbc-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 12px 10px;background:var(--pbc-bg);font-size:11.5px;color:var(--pbc-muted)}
-#pbc .pbc-foot a{color:#1A9E4B;font-weight:600;text-decoration:none;white-space:nowrap}
+#pbc .pbc-foot a{color:#1A9E4B;font-weight:600;text-decoration:none;white-space:nowrap;flex-shrink:0}
 @media (max-width:520px){#pbc{right:0;bottom:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}#pbc-launch{right:12px;bottom:12px}}
 `;
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -61,7 +61,8 @@
 
   var log = box.querySelector("#pbc-log"), form = box.querySelector("form.pbc-in"), ta = form.querySelector("textarea"), send = form.querySelector("button");
   var footWa = box.querySelector(".pbc-foot a");
-  var msgs = [];
+  var msgs = [], callbacks = false;
+  fetch("/api/notify").then(function (r) { return r.json(); }).then(function (d) { callbacks = !!d.enabled; }).catch(function () {});
   try { msgs = JSON.parse(sessionStorage.getItem(KEY) || "[]"); } catch (e) { msgs = []; }
 
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(msgs.slice(-30))); } catch (e) {} }
@@ -94,7 +95,7 @@
     a.onclick = function () { a.href = waLink(); };
     var cb = document.createElement("button"); cb.type = "button"; cb.className = "pbc-btn pbc-alt"; cb.textContent = "Ask for a call back";
     cb.onclick = function () { cb.remove(); callbackForm(c); };
-    c.appendChild(a); c.appendChild(cb); log.appendChild(c); scroll();
+    c.appendChild(a); if (callbacks) c.appendChild(cb); log.appendChild(c); scroll();
   }
   function callbackForm(card) {
     var f = document.createElement("form");

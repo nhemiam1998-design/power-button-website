@@ -8,6 +8,7 @@ const json = (body, status = 200) =>
 const cut = (v, n) => String(v || "").replace(/\s+/g, " ").trim().slice(0, n);
 
 export default async (req) => {
+  if (req.method === "GET") return json({ enabled: Boolean(process.env.CALLMEBOT_APIKEY && process.env.NOTIFY_PHONE) });
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
   let b;
   try { b = await req.json(); } catch { return json({ error: "Bad request" }, 400); }
