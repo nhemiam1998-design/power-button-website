@@ -31,6 +31,7 @@ SERVICES
 6. Security and access control: CCTV surveillance design and deployment; access control (biometric, card-based, smart locks); integrated security networks; monitoring and maintenance.
 7. Network management and maintenance: monitoring, optimisation, support. The profile lists 24/7/365 support as part of the cabling offer.
 8. IT support: e.g. managed on-site IT support and business email (see projects).
+9. Starlink: Power Button supplies Starlink satellite internet kits and installs them. (Do not say Power Button is an official or authorised Starlink reseller or partner; the sources don't say so. Kit prices and Starlink subscription prices are not given.)
 
 HOW THEY WORK
 - Turnkey: consultation, site survey, design, procurement, installation, certification (testing and documentation), maintenance.
@@ -52,6 +53,7 @@ COMING SOON (not available yet, no launch date given)
 // Things the sources do not say. The assistant must not guess these.
 export const UNKNOWN = [
   "Prices of any service, installation fees, packages or monthly plans",
+  "Starlink kit prices, Starlink installation fees, Starlink monthly plan prices, stock and delivery times",
   "KANDYconnect hotspot voucher prices, data bundles, speeds and where to buy vouchers",
   "Exactly which streets or areas KANDYconnect internet covers",
   "Office opening hours",
@@ -68,7 +70,7 @@ export const UNKNOWN = [
 // k = keywords that point to the answer (lower case).
 export const FAQ = [
   { q: "What does Power Button do?", k: ["what do you do","services","offer","company","about","who are you"],
-    a: "Power Button is a Zimbabwean telecommunications and networking company, and the home of KANDYconnect. We provide internet service, fibre installation, structured cabling, wireless links, radio and transmission planning, CCTV and access control, and network maintenance, from site survey right through to certification and support." },
+    a: "Power Button is a Zimbabwean telecommunications and networking company, and the home of KANDYconnect. We provide internet service, fibre installation, structured cabling, wireless links, Starlink kit supply and installation, radio and transmission planning, CCTV and access control, and network maintenance, from site survey right through to certification and support." },
   { q: "Where are you located?", k: ["where","located","location","address","office","visit","directions","mall"],
     a: "Our office is at Shop 3, Damascus Mall, Southlea Park, Harare." },
   { q: "How do I contact you?", k: ["contact","phone","call","number","email","reach","talk"],
@@ -117,7 +119,9 @@ export const FAQ = [
     a: "These are coming soon: cloud storage, VoIP and PBX phone lines, off-site CCTV storage and backup as a service, hosted on our own servers in Southlea Park. There is no launch date yet; the team can add you to their list." },
   { q: "Do you give a warranty?", k: ["warranty","guarantee"],
     a: "Our cabling work follows manufacturers' installation rules and we document changes so their product warranties stay valid. The team will confirm the warranty terms for your job in the quote." },
-  { q: "Do you sell equipment?", k: ["sell","buy","router","equipment","hardware","starlink","shop"],
+  { q: "Do you sell and install Starlink?", k: ["starlink","satellite","satellite internet","dish"],
+    a: "Yes. We supply Starlink kits and install them for you. For a quote, message the team on WhatsApp (+263 78 420 2778) with your location." },
+  { q: "Do you sell equipment?", k: ["sell","buy","router","equipment","hardware","shop"],
     a: "We supply equipment as part of our installations. I don't know whether we sell items on their own, so please ask the team." },
   { q: "Are you hiring?", k: ["job","jobs","vacancy","hiring","internship","attachment","work for you","career"],
     a: "I don't have information on vacancies. You can email powerbuttoninc@outlook.com." },
