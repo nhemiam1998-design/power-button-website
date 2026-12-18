@@ -33,7 +33,7 @@ Environment variables (Netlify > Project configuration > Environment variables, 
 | Name | Needed | What it is |
 |---|---|---|
 | `GEMINI_API_KEY` | For AI answers | Key from Google AI Studio (aistudio.google.com, Get API key) |
-| `GEMINI_MODEL` | No | Defaults to `gemini-2.5-flash-lite` |
+| `GEMINI_MODEL` | No | Overrides the model. By default it tries `gemini-3.1-flash-lite`, then newer Flash models |
 | `CALLMEBOT_APIKEY` | For call-back alerts | Key CallMeBot sends you on WhatsApp |
 | `NOTIFY_PHONE` | For call-back alerts | Your WhatsApp number, e.g. `263784202778` |
 

@@ -1,9 +1,10 @@
 // Website chat assistant. Answers from netlify/knowledge.mjs only.
 // Needs the environment variable GEMINI_API_KEY (set in Netlify, never in this file).
-// Optional: GEMINI_MODEL (default gemini-2.5-flash-lite).
+// Optional: GEMINI_MODEL to choose the model; otherwise the list below is tried in order.
 import { FACTS, UNKNOWN, FAQ, WHATSAPP } from "../knowledge.mjs";
 
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash-lite";
+// Tried in order; a model Google has retired (HTTP 404) is skipped.
+const MODELS = [process.env.GEMINI_MODEL, "gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash"].filter(Boolean);
 const MAX_INPUT = 600;      // characters per client message
 const MAX_TURNS = 12;       // messages of history sent to the model
 
@@ -63,6 +64,15 @@ function clean(messages) {
 }
 
 async function askGemini(history, key) {
+  let last;
+  for (const model of MODELS) {
+    try { return await askModel(model, history, key); }
+    catch (e) { last = e; if (e.status !== 404) throw e; }
+  }
+  throw last;
+}
+
+async function askModel(model, history, key) {
   const contents = history.map((m) => ({
     role: m.role === "assistant" ? "model" : "user",
     parts: [{ text: m.text }],
@@ -72,7 +82,7 @@ async function askGemini(history, key) {
   const timer = setTimeout(() => ctrl.abort(), 15000);
   try {
     const r = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
       {
         method: "POST",
         signal: ctrl.signal,
@@ -80,11 +90,15 @@ async function askGemini(history, key) {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYSTEM }] },
           contents,
-          generationConfig: { temperature: 0.3, maxOutputTokens: 500 },
+          generationConfig: { temperature: 0.3, maxOutputTokens: 1024 },
         }),
       }
     );
-    if (!r.ok) throw new Error("Gemini HTTP " + r.status + " " + (await r.text()).slice(0, 300));
+    if (!r.ok) {
+      const err = new Error(model + " HTTP " + r.status + " " + (await r.text()).slice(0, 300));
+      err.status = r.status;
+      throw err;
+    }
     const data = await r.json();
     const text = (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
     if (!text) throw new Error("Gemini empty reply");
