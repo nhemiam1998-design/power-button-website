@@ -31,6 +31,8 @@ SERVICES
 6. Security and access control: CCTV surveillance design and deployment; access control (biometric, card-based, smart locks); integrated security networks; monitoring and maintenance.
 7. Network management and maintenance: monitoring, optimisation, support. The profile lists 24/7/365 support as part of the cabling offer.
 8. IT support: e.g. managed on-site IT support and business email (see projects).
+8b. Branch networks and managed IT: office and branch networks on Ubiquiti UniFi (including the UniFi Dream Machine Pro, UniFi switches and access points), Cisco and MikroTik equipment; site-to-multi-site VPNs so branches share phone systems (VoIP/IPBX), files and servers; on-site IT support.
+10. Free network check: a free, no-obligation 30-minute on-site check for businesses, schools and organisations in and around Harare. Power Button tests internet speed at the router and in the farthest work area, Wi-Fi coverage room by room, slowdowns under load (bufferbloat), backup internet and power, and security basics (default passwords, old firmware, guests on the staff network). The client receives a one-page report within 24 hours with what is wrong, what to fix and what it costs. Book on WhatsApp +263 78 420 2778. Works with any internet service, including Starlink, fibre and LTE.
 9. Starlink: Power Button supplies Starlink satellite internet kits and installs them. (Do not say Power Button is an official or authorised Starlink reseller or partner; the sources don't say so. Kit prices and Starlink subscription prices are not given.)
 
 HOW THEY WORK
@@ -69,6 +71,8 @@ export const UNKNOWN = [
 // Ready answers. Used as examples for the AI and as the fallback when the AI is unavailable.
 // k = keywords that point to the answer (lower case).
 export const FAQ = [
+  { q: "Do you offer a free network check?", k: ["free","network check","check my network","assessment","audit","slow internet","slow wifi","site check"],
+    a: "Yes. We offer a free, no-obligation 30-minute network check for businesses, schools and organisations in and around Harare. We test your internet speed, Wi-Fi coverage room by room, slowdowns under load, your backup internet and power, and basic security, then send you a one-page report within 24 hours with what to fix and what it costs. Book it on WhatsApp at +263 78 420 2778." },
   { q: "What does Power Button do?", k: ["what do you do","services","offer","company","about","who are you"],
     a: "Power Button is a Zimbabwean telecommunications and networking company, and the home of KANDYconnect. We provide internet service, fibre installation, structured cabling, wireless links, Starlink kit supply and installation, radio and transmission planning, CCTV and access control, and network maintenance, from site survey right through to certification and support." },
   { q: "Where are you located?", k: ["where","located","location","address","office","visit","directions","mall"],
